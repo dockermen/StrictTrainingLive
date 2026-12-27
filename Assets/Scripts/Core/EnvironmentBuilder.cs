@@ -46,7 +46,7 @@ namespace StrictTraining
 
             // Red track (characters run toward camera, queue recedes -Z)
             Box(root.transform, "Track", new Vector3(0f, 0f, -14f),
-                new Vector3(9.6f, 0.08f, 80f), new Color(0.27f, 0.10f, 0.09f));
+                new Vector3(9.6f, 0.08f, 80f), new Color(0.23f, 0.085f, 0.075f));
             // Lane lines
             for (int i = 0; i <= 5; i++)
             {
@@ -145,8 +145,8 @@ namespace StrictTraining
             var forestRng = new System.Random(99);
             var autumn = new[]
             {
-                new Color(0.82f, 0.36f, 0.16f), new Color(0.88f, 0.52f, 0.18f),
-                new Color(0.76f, 0.30f, 0.22f), new Color(0.90f, 0.66f, 0.30f),
+                new Color(0.72f, 0.28f, 0.12f), new Color(0.78f, 0.42f, 0.14f),
+                new Color(0.66f, 0.24f, 0.18f), new Color(0.80f, 0.54f, 0.22f),
                 new Color(0.70f, 0.42f, 0.30f)
             };
             for (int i = 0; i < 46; i++)
@@ -154,7 +154,7 @@ namespace StrictTraining
                 float x = -34f + i * 1.55f + (float)forestRng.NextDouble() * 1.2f;
                 float z = -20f - (float)forestRng.NextDouble() * 12f;
                 float h = 6f + (float)forestRng.NextDouble() * 5f;
-                bool pine = forestRng.NextDouble() < 0.42;
+                bool pine = forestRng.NextDouble() < 0.55;
                 var trunk2 = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
                 trunk2.name = "ForestTrunk";
                 trunk2.transform.SetParent(root.transform, false);
@@ -188,7 +188,7 @@ namespace StrictTraining
                         crown.transform.SetParent(root.transform, false);
                         crown.transform.position = new Vector3(
                             x + (k - 1) * 1.1f, h * (0.72f + (k == 1 ? 0.16f : 0f)), z);
-                        crown.transform.localScale = Vector3.one * (k == 1 ? 3.4f : 2.6f);
+                        crown.transform.localScale = Vector3.one * (k == 1 ? 2.7f : 2.1f);
                         crown.GetComponent<Renderer>().material =
                             Mat(autumn[forestRng.Next(autumn.Length)], 0.05f);
                         Object.Destroy(crown.GetComponent<Collider>());
@@ -340,7 +340,7 @@ namespace StrictTraining
                 lightGo.transform.rotation = Quaternion.Euler(52f, -32f, 0f);
                 var light = lightGo.AddComponent<Light>();
                 light.type = LightType.Directional;
-                light.intensity = 1.25f;
+                light.intensity = 1.02f;
                 light.color = new Color(1f, 0.96f, 0.88f);
                 light.shadows = LightShadows.Soft;
             }
