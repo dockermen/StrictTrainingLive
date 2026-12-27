@@ -42,11 +42,11 @@ namespace StrictTraining
 
             // Grass
             Box(root.transform, "Grass", new Vector3(0f, -0.06f, -14f),
-                new Vector3(46f, 0.1f, 64f), new Color(0.35f, 0.66f, 0.31f));
+                new Vector3(46f, 0.1f, 64f), new Color(0.24f, 0.56f, 0.26f));
 
             // Red track (characters run toward camera, queue recedes -Z)
             Box(root.transform, "Track", new Vector3(0f, 0f, -14f),
-                new Vector3(9.6f, 0.08f, 64f), new Color(0.66f, 0.28f, 0.22f));
+                new Vector3(9.6f, 0.08f, 64f), new Color(0.47f, 0.17f, 0.14f));
             // Lane lines
             for (int i = 0; i <= 5; i++)
             {
@@ -65,11 +65,11 @@ namespace StrictTraining
             // School building (right background, like reference)
             var bld = new GameObject("SchoolBuilding");
             bld.transform.SetParent(root.transform, false);
-            bld.transform.position = new Vector3(13f, 0f, -34f);
+            bld.transform.position = new Vector3(11f, 0f, -31f);
             bld.transform.rotation = Quaternion.Euler(0f, -14f, 0f);
             Box(bld.transform, "MainBlock", new Vector3(0f, 3.4f, 0f),
-                new Vector3(17f, 6.8f, 5f), new Color(0.91f, 0.84f, 0.72f));
-            Box(bld.transform, "Roof", new Vector3(0f, 7.0f, 0f),
+                new Vector3(19f, 7.6f, 5f), new Color(0.93f, 0.85f, 0.71f));
+            Box(bld.transform, "Roof", new Vector3(0f, 7.9f, 0f),
                 new Vector3(17.6f, 0.5f, 5.6f), new Color(0.72f, 0.55f, 0.40f));
             for (int r = 0; r < 3; r++)
                 for (int c = 0; c < 7; c++)
@@ -87,6 +87,83 @@ namespace StrictTraining
             stm.characterSize = 0.02f;
             stm.anchor = TextAnchor.MiddleCenter;
             stm.color = Color.white;
+
+            // Red pillars on the facade, like the reference school
+            for (int c = 0; c < 6; c++)
+                Box(bld.transform, "Pillar", new Vector3(-7.5f + c * 3f, 3.8f, 2.56f),
+                    new Vector3(0.55f, 7.6f, 0.12f), new Color(0.72f, 0.38f, 0.30f));
+            // Grandstand canopy in front of the building with the sign
+            var stand = new GameObject("Grandstand");
+            stand.transform.SetParent(root.transform, false);
+            stand.transform.position = new Vector3(6f, 0f, -26f);
+            stand.transform.rotation = Quaternion.Euler(0f, -10f, 0f);
+            Box(stand.transform, "StandBase", new Vector3(0f, 1.1f, 0f),
+                new Vector3(15f, 2.2f, 3.4f), new Color(0.55f, 0.60f, 0.58f));
+            for (int r = 0; r < 3; r++)
+                Box(stand.transform, "SeatRow", new Vector3(0f, 1.5f + r * 0.55f, 1.2f - r * 0.7f),
+                    new Vector3(14.4f, 0.4f, 0.8f), new Color(0.35f, 0.48f, 0.44f));
+            Box(stand.transform, "Canopy", new Vector3(0f, 3.6f, 0.4f),
+                new Vector3(15.6f, 0.28f, 4.6f), new Color(0.42f, 0.46f, 0.44f));
+            Box(stand.transform, "CanopySign", new Vector3(3.5f, 3.15f, 2.55f),
+                new Vector3(4.6f, 0.75f, 0.14f), new Color(0.16f, 0.30f, 0.24f));
+            var sign2 = new GameObject("CanopySignText");
+            sign2.transform.SetParent(stand.transform, false);
+            sign2.transform.localPosition = new Vector3(3.5f, 3.15f, 2.68f);
+            var stm2 = sign2.AddComponent<TextMesh>();
+            stm2.text = "向阳运动场";
+            stm2.fontSize = 64;
+            stm2.characterSize = 0.022f;
+            stm2.anchor = TextAnchor.MiddleCenter;
+            stm2.color = Color.white;
+
+            // Floodlight tower behind the stand
+            var tower = new GameObject("Floodlight");
+            tower.transform.SetParent(root.transform, false);
+            tower.transform.position = new Vector3(-3f, 0f, -34f);
+            Box(tower.transform, "Pole", new Vector3(0f, 5.5f, 0f),
+                new Vector3(0.35f, 11f, 0.35f), new Color(0.45f, 0.47f, 0.50f));
+            Box(tower.transform, "HeadFrame", new Vector3(0f, 11.4f, 0f),
+                new Vector3(3.2f, 1.7f, 0.3f), new Color(0.30f, 0.32f, 0.35f));
+            for (int r = 0; r < 2; r++)
+                for (int c = 0; c < 4; c++)
+                    Box(tower.transform, "LampCell",
+                        new Vector3(-1.15f + c * 0.77f, 11.0f + r * 0.8f, 0.2f),
+                        new Vector3(0.55f, 0.55f, 0.1f), new Color(0.92f, 0.94f, 0.90f));
+
+            // Low fence along both sides of the track
+            foreach (float fx in new[] { -5.4f, 5.4f })
+            {
+                Box(root.transform, "FenceRail", new Vector3(fx, 0.85f, -14f),
+                    new Vector3(0.06f, 0.06f, 56f), new Color(0.75f, 0.78f, 0.80f));
+                for (int i = 0; i < 15; i++)
+                    Box(root.transform, "FencePost", new Vector3(fx, 0.45f, 6f - i * 3.8f),
+                        new Vector3(0.07f, 0.9f, 0.07f), new Color(0.65f, 0.68f, 0.70f));
+            }
+
+            // Soft clouds
+            var cloudRng = new System.Random(7);
+            for (int i = 0; i < 9; i++)
+            {
+                var cloud = new GameObject("Cloud");
+                cloud.transform.SetParent(root.transform, false);
+                cloud.transform.position = new Vector3(
+                    -22f + (float)cloudRng.NextDouble() * 44f,
+                    13f + (float)cloudRng.NextDouble() * 6f,
+                    -38f - (float)cloudRng.NextDouble() * 14f);
+                for (int k = 0; k < 3; k++)
+                {
+                    var puff = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    puff.name = "Puff";
+                    puff.transform.SetParent(cloud.transform, false);
+                    puff.transform.localPosition = new Vector3((k - 1) * 2.2f, k == 1 ? 0.5f : 0f, 0f);
+                    puff.transform.localScale = new Vector3(4.6f, 1.5f, 2.2f);
+                    puff.GetComponent<Renderer>().material =
+                        Mat(new Color(1f, 1f, 1f, 0.92f), 0f);
+                    Object.Destroy(puff.GetComponent<Collider>());
+                    puff.GetComponent<Renderer>().shadowCastingMode =
+                        UnityEngine.Rendering.ShadowCastingMode.Off;
+                }
+            }
 
             // Autumn trees both sides
             var crownColors = new[]

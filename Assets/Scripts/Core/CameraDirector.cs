@@ -59,8 +59,8 @@ namespace StrictTraining
                     targetLook = new Vector3(0f, 1.25f, 2.2f);
                     break;
                 default:             // Wide: diagonal long queue receding
-                    targetPos = new Vector3(4.4f, 3.4f, 9.0f);
-                    targetLook = new Vector3(-0.3f, 1.0f, -5f);
+                    targetPos = new Vector3(3.7f, 2.3f, 8.6f);
+                    targetLook = new Vector3(-0.3f, 1.05f, -5f);
                     break;
             }
 

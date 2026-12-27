@@ -30,7 +30,7 @@ namespace StrictTraining
 
             // Top-left rules card
             var rules = Panel(canvasGo.transform, new Vector2(14f, -86f),
-                new Vector2(168f, 172f), new Color(0f, 0f, 0f, 0.30f),
+                new Vector2(168f, 172f), new Color(0f, 0f, 0f, 0f),
                 new Vector2(0f, 1f), new Vector2(0f, 1f));
             Label(rules, "💗 换角色\n🌹 全队绷不住\n🍺 绷不住\n🚀 加速跑",
                 21, Color.white, new Vector2(12f, -8f), new Vector2(156f, 128f));
@@ -39,7 +39,7 @@ namespace StrictTraining
 
             // Top-center title + progress card
             var card = Panel(canvasGo.transform, new Vector2(-14f, -86f),
-                new Vector2(332f, 118f), new Color(0f, 0f, 0f, 0.30f),
+                new Vector2(332f, 118f), new Color(0f, 0f, 0f, 0f),
                 new Vector2(1f, 1f), new Vector2(1f, 1f));
             titleText = Label(card, "//严苛训练 | 关注/分享 加入跑步", 22, Color.white,
                 new Vector2(14f, -10f), new Vector2(312f, 30f));
@@ -85,9 +85,9 @@ namespace StrictTraining
             t.color = color;
             t.fontStyle = FontStyle.Bold;
             t.lineSpacing = 1.25f;
-            var shadow = go.AddComponent<Shadow>();
-            shadow.effectColor = new Color(0f, 0f, 0f, 0.65f);
-            shadow.effectDistance = new Vector2(1.5f, -1.5f);
+            var outline = go.AddComponent<Outline>();
+            outline.effectColor = new Color(0.05f, 0.18f, 0.12f, 0.9f);
+            outline.effectDistance = new Vector2(1.6f, -1.6f);
             return t;
         }
 

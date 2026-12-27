@@ -36,20 +36,20 @@ namespace StrictTraining
             visual = PlaceholderFactory.Build(TypeIndex).transform;
             visual.SetParent(transform, false);
             body = visual.Find("Body");
-            armL = visual.Find("ArmL"); armR = visual.Find("ArmR");
-            legL = visual.Find("LegL"); legR = visual.Find("LegR");
-            tail = visual.Find("Tail");
+            armL = visual.Find("Body/ArmL"); armR = visual.Find("Body/ArmR");
+            legL = visual.Find("Body/LegL"); legR = visual.Find("Body/LegR");
+            tail = visual.Find("Body/Tail");
         }
 
         void BuildNamePlate()
         {
             var go = new GameObject("NamePlate");
             go.transform.SetParent(transform, false);
-            go.transform.localPosition = new Vector3(0f, 2.05f, 0f);
+            go.transform.localPosition = new Vector3(0f, 2.18f, 0f);
             var tm = go.AddComponent<TextMesh>();
             tm.text = DisplayName;
             tm.fontSize = 48;
-            tm.characterSize = 0.014f;
+            tm.characterSize = 0.021f;
             tm.anchor = TextAnchor.MiddleCenter;
             tm.alignment = TextAlignment.Center;
             tm.color = Color.white;
