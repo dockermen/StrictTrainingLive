@@ -42,17 +42,17 @@ namespace StrictTraining
 
             // Grass
             Box(root.transform, "Grass", new Vector3(0f, -0.06f, -14f),
-                new Vector3(46f, 0.1f, 64f), new Color(0.24f, 0.56f, 0.26f));
+                new Vector3(70f, 0.1f, 80f), new Color(0.20f, 0.58f, 0.24f));
 
             // Red track (characters run toward camera, queue recedes -Z)
             Box(root.transform, "Track", new Vector3(0f, 0f, -14f),
-                new Vector3(9.6f, 0.08f, 64f), new Color(0.40f, 0.14f, 0.12f));
+                new Vector3(9.6f, 0.08f, 80f), new Color(0.35f, 0.13f, 0.11f));
             // Lane lines
             for (int i = 0; i <= 5; i++)
             {
                 float x = (i - 2.5f) * 1.55f;
                 Box(root.transform, "LaneLine", new Vector3(x, 0.05f, -14f),
-                    new Vector3(0.07f, 0.02f, 64f), new Color(0.96f, 0.96f, 0.94f));
+                    new Vector3(0.05f, 0.02f, 80f), new Color(0.96f, 0.96f, 0.94f));
             }
             // Moving cross dashes for speed sensation
             var dashes = new GameObject("TrackDashes");
@@ -65,7 +65,7 @@ namespace StrictTraining
             // School building (right background, like reference)
             var bld = new GameObject("SchoolBuilding");
             bld.transform.SetParent(root.transform, false);
-            bld.transform.position = new Vector3(-8f, 0f, -30f);
+            bld.transform.position = new Vector3(15f, 0f, -42f);
             bld.transform.rotation = Quaternion.Euler(0f, -14f, 0f);
             Box(bld.transform, "MainBlock", new Vector3(0f, 3.4f, 0f),
                 new Vector3(19f, 7.6f, 5f), new Color(0.93f, 0.85f, 0.71f));
@@ -95,7 +95,7 @@ namespace StrictTraining
             // Grandstand canopy in front of the building with the sign
             var stand = new GameObject("Grandstand");
             stand.transform.SetParent(root.transform, false);
-            stand.transform.position = new Vector3(-3f, 0f, -25f);
+            stand.transform.position = new Vector3(-16f, 0f, -38f);
             stand.transform.rotation = Quaternion.Euler(0f, -10f, 0f);
             Box(stand.transform, "StandBase", new Vector3(0f, 1.1f, 0f),
                 new Vector3(15f, 2.2f, 3.4f), new Color(0.55f, 0.60f, 0.58f));
@@ -119,7 +119,7 @@ namespace StrictTraining
             // Floodlight tower behind the stand
             var tower = new GameObject("Floodlight");
             tower.transform.SetParent(root.transform, false);
-            tower.transform.position = new Vector3(-6f, 0f, -34f);
+            tower.transform.position = new Vector3(11f, 0f, -36f);
             Box(tower.transform, "Pole", new Vector3(0f, 5.5f, 0f),
                 new Vector3(0.35f, 11f, 0.35f), new Color(0.45f, 0.47f, 0.50f));
             Box(tower.transform, "HeadFrame", new Vector3(0f, 11.4f, 0f),
@@ -139,6 +139,110 @@ namespace StrictTraining
                     Box(root.transform, "FencePost", new Vector3(fx, 0.45f, 6f - i * 3.8f),
                         new Vector3(0.07f, 0.9f, 0.07f), new Color(0.65f, 0.68f, 0.70f));
             }
+
+
+            // Dense autumn forest backdrop + pines + mountains (reference)
+            var forestRng = new System.Random(99);
+            var autumn = new[]
+            {
+                new Color(0.82f, 0.36f, 0.16f), new Color(0.88f, 0.52f, 0.18f),
+                new Color(0.76f, 0.30f, 0.22f), new Color(0.90f, 0.66f, 0.30f),
+                new Color(0.70f, 0.42f, 0.30f)
+            };
+            for (int i = 0; i < 46; i++)
+            {
+                float x = -34f + i * 1.55f + (float)forestRng.NextDouble() * 1.2f;
+                float z = -27f - (float)forestRng.NextDouble() * 13f;
+                float h = 4.5f + (float)forestRng.NextDouble() * 4.5f;
+                bool pine = forestRng.NextDouble() < 0.42;
+                var trunk2 = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                trunk2.name = "ForestTrunk";
+                trunk2.transform.SetParent(root.transform, false);
+                trunk2.transform.position = new Vector3(x, h * 0.22f, z);
+                trunk2.transform.localScale = new Vector3(0.22f, h * 0.22f, 0.22f);
+                trunk2.GetComponent<Renderer>().material = Mat(new Color(0.36f, 0.24f, 0.17f));
+                Object.Destroy(trunk2.GetComponent<Collider>());
+                if (pine)
+                {
+                    for (int k = 0; k < 3; k++)
+                    {
+                        var cone = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                        cone.name = "Pine";
+                        cone.tag = "TreeCrown";
+                        cone.transform.SetParent(root.transform, false);
+                        cone.transform.position = new Vector3(x, h * (0.45f + k * 0.22f), z);
+                        float w = (2.6f - k * 0.65f);
+                        cone.transform.localScale = new Vector3(w, h * 0.20f, w);
+                        cone.GetComponent<Renderer>().material =
+                            Mat(new Color(0.13f, 0.32f, 0.20f), 0.05f);
+                        Object.Destroy(cone.GetComponent<Collider>());
+                    }
+                }
+                else
+                {
+                    for (int k = 0; k < 3; k++)
+                    {
+                        var crown = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                        crown.name = "ForestCrown";
+                        crown.tag = "TreeCrown";
+                        crown.transform.SetParent(root.transform, false);
+                        crown.transform.position = new Vector3(
+                            x + (k - 1) * 1.1f, h * (0.72f + (k == 1 ? 0.16f : 0f)), z);
+                        crown.transform.localScale = Vector3.one * (k == 1 ? 3.4f : 2.6f);
+                        crown.GetComponent<Renderer>().material =
+                            Mat(autumn[forestRng.Next(autumn.Length)], 0.05f);
+                        Object.Destroy(crown.GetComponent<Collider>());
+                    }
+                }
+            }
+            // Bushes along the field edge
+            for (int i = 0; i < 22; i++)
+            {
+                float x = -26f + i * 2.5f + (float)forestRng.NextDouble();
+                var bush = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                bush.name = "Bush";
+                bush.tag = "TreeCrown";
+                bush.transform.SetParent(root.transform, false);
+                bush.transform.position = new Vector3(x, 0.55f, -23.5f - (float)forestRng.NextDouble() * 2f);
+                bush.transform.localScale = new Vector3(2.2f, 1.1f, 1.4f);
+                bush.GetComponent<Renderer>().material =
+                    Mat(autumn[forestRng.Next(autumn.Length)], 0.05f);
+                Object.Destroy(bush.GetComponent<Collider>());
+            }
+            // Soccer goal on the field (reference right background)
+            var goal = new GameObject("SoccerGoal");
+            goal.transform.SetParent(root.transform, false);
+            goal.transform.position = new Vector3(7.5f, 0f, -24f);
+            Box(goal.transform, "PostL", new Vector3(-1.8f, 1.1f, 0f),
+                new Vector3(0.09f, 2.2f, 0.09f), Color.white);
+            Box(goal.transform, "PostR", new Vector3(1.8f, 1.1f, 0f),
+                new Vector3(0.09f, 2.2f, 0.09f), Color.white);
+            Box(goal.transform, "Crossbar", new Vector3(0f, 2.2f, 0f),
+                new Vector3(3.7f, 0.09f, 0.09f), Color.white);
+            // Distant hazy mountains
+            foreach (float mx in new[] { -26f, -8f, 14f, 30f })
+            {
+                var mtn = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                mtn.name = "Mountain";
+                mtn.transform.SetParent(root.transform, false);
+                mtn.transform.position = new Vector3(mx, 5f, -62f);
+                mtn.transform.localScale = new Vector3(26f, 5f, 10f);
+                mtn.GetComponent<Renderer>().material =
+                    Mat(new Color(0.55f, 0.65f, 0.72f), 0f);
+                mtn.GetComponent<Renderer>().shadowCastingMode =
+                    UnityEngine.Rendering.ShadowCastingMode.Off;
+                Object.Destroy(mtn.GetComponent<Collider>());
+            }
+            // Tall dark lamp pole near track (reference center pole)
+            var pole2 = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            pole2.name = "TallPole";
+            pole2.transform.SetParent(root.transform, false);
+            pole2.transform.position = new Vector3(-6.2f, 4.5f, -13f);
+            pole2.transform.localScale = new Vector3(0.16f, 4.5f, 0.16f);
+            pole2.GetComponent<Renderer>().material = Mat(new Color(0.18f, 0.19f, 0.21f));
+            Object.Destroy(pole2.GetComponent<Collider>());
+            Box(root.transform, "PoleBase", new Vector3(-6.2f, 0.25f, -13f),
+                new Vector3(1.1f, 0.5f, 1.1f), new Color(0.62f, 0.60f, 0.55f));
 
             // Soft clouds
             var cloudRng = new System.Random(7);

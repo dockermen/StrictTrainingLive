@@ -47,6 +47,7 @@ namespace StrictTraining
                 new Vector2(14f, -44f), new Vector2(312f, 30f));
             var barBg = Panel(card, new Vector2(14f, -80f), new Vector2(300f, 13f),
                 new Color(1f, 1f, 1f, 0.25f), new Vector2(0f, 1f), new Vector2(0f, 1f));
+            barBg.gameObject.SetActive(false);
             progressFill = Panel(barBg, Vector2.zero, new Vector2(0f, 13f),
                 new Color(1f, 0.84f, 0.42f), new Vector2(0f, 1f), new Vector2(0f, 1f))
                 .GetComponent<Image>();
