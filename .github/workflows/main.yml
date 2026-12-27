@@ -87,7 +87,10 @@ jobs:
     runs-on: windows-latest
     needs: unity-build
     if: needs.unity-build.outputs.built == 'true'
+    permissions:
+      contents: write
     steps:
+      - uses: actions/checkout@v4
       - name: Download Windows build
         uses: actions/download-artifact@v4
         with:
@@ -116,3 +119,17 @@ jobs:
             screenshot.png
             player.log
           if-no-files-found: ignore
+      # Commit screenshot back so it can be fetched without artifact auth.
+      # [skip ci] prevents a trigger loop.
+      - name: Commit screenshot to repo
+        if: success()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force ci | Out-Null
+          Copy-Item screenshot.png ci/screenshot.png -Force
+          if (Test-Path player.log) { Copy-Item player.log ci/player.log -Force }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/screenshot.png ci/player.log
+          git commit -m "CI screenshot [skip ci]"
+          git push
