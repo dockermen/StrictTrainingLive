@@ -57,7 +57,7 @@ namespace StrictTraining
             if (Camera.main != null)
                 Camera.main.backgroundColor = on
                     ? new Color(0.62f, 0.76f, 0.86f)
-                    : new Color(0.45f, 0.74f, 0.92f);
+                    : new Color(0.63f, 0.76f, 0.87f);
 
             foreach (var crown in GameObject.FindGameObjectsWithTag("TreeCrown"))
             {
@@ -74,7 +74,7 @@ namespace StrictTraining
             if (grass != null)
                 grass.GetComponent<Renderer>().material.color = on
                     ? new Color(0.93f, 0.96f, 0.97f)
-                    : new Color(0.35f, 0.66f, 0.31f);
+                    : new Color(0.20f, 0.58f, 0.24f);
         }
     }
 

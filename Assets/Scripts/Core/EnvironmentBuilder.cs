@@ -33,6 +33,37 @@ namespace StrictTraining
             return go;
         }
 
+
+        static GameObject Cone(Transform parent, string name, Vector3 pos,
+            float radius, float height, Color color, string tag = null)
+        {
+            var go = new GameObject(name);
+            if (!string.IsNullOrEmpty(tag)) go.tag = tag;
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = pos;
+            const int seg = 10;
+            var verts = new Vector3[seg + 2];
+            var tris = new int[seg * 6];
+            verts[0] = new Vector3(0f, height * 0.5f, 0f);
+            verts[1] = new Vector3(0f, -height * 0.5f, 0f);
+            for (int i = 0; i < seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                verts[i + 2] = new Vector3(Mathf.Cos(a) * radius, -height * 0.5f, Mathf.Sin(a) * radius);
+            }
+            for (int i = 0; i < seg; i++)
+            {
+                int cur = i + 2, nxt = (i + 1) % seg + 2;
+                tris[i * 6] = 0; tris[i * 6 + 1] = nxt; tris[i * 6 + 2] = cur;
+                tris[i * 6 + 3] = 1; tris[i * 6 + 4] = cur; tris[i * 6 + 5] = nxt;
+            }
+            var mesh = new Mesh { vertices = verts, triangles = tris };
+            mesh.RecalculateNormals();
+            go.AddComponent<MeshFilter>().mesh = mesh;
+            go.AddComponent<MeshRenderer>().material = Mat(color, 0.05f);
+            return go;
+        }
+
         public static GameObject Build()
         {
             var existing = GameObject.Find("Environment");
@@ -166,16 +197,10 @@ namespace StrictTraining
                 {
                     for (int k = 0; k < 3; k++)
                     {
-                        var cone = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-                        cone.name = "Pine";
-                        cone.tag = "TreeCrown";
-                        cone.transform.SetParent(root.transform, false);
-                        cone.transform.position = new Vector3(x, h * (0.45f + k * 0.22f), z);
-                        float w = (2.6f - k * 0.65f);
-                        cone.transform.localScale = new Vector3(w, h * 0.20f, w);
-                        cone.GetComponent<Renderer>().material =
-                            Mat(new Color(0.13f, 0.32f, 0.20f), 0.05f);
-                        Object.Destroy(cone.GetComponent<Collider>());
+                        float w = (1.5f - k * 0.38f);
+                        Cone(root.transform, "Pine",
+                            new Vector3(x, h * (0.45f + k * 0.22f), z),
+                            w, h * 0.42f, new Color(0.13f, 0.32f, 0.20f), "TreeCrown");
                     }
                 }
                 else
