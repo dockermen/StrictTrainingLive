@@ -37,6 +37,7 @@ namespace StrictTraining
             cam.fieldOfView = 55f;
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 120f;
+            cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.45f, 0.74f, 0.92f);
             cam.transform.position = new Vector3(5.4f, 4.6f, 10.5f);
             if (cam.GetComponent<CameraDirector>() == null)
