@@ -29,6 +29,8 @@ namespace StrictTraining
 
         IEnumerator Capture(string path, float delay)
         {
+            var panel = FindObjectOfType<SimulatedEventPanel>();
+            if (panel != null) panel.gameObject.SetActive(false);
             yield return new WaitForSeconds(Mathf.Max(1f, delay - 2f));
             EventRouter.Instance?.Dispatch(LiveEvent.GiftOf(null, GiftKind.Beer));
             yield return new WaitForSeconds(2f);
