@@ -24,7 +24,7 @@ namespace StrictTraining
                 go.transform.localScale = new Vector3(r, r * 1.2f, r);
                 go.transform.position = new Vector3(
                     Random.Range(-3.4f, 3.4f), Random.Range(7f, 11f), Random.Range(-4f, 3f));
-                var sh = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+                var sh = Shader.Find("Standard");
                 go.GetComponent<Renderer>().material = new Material(sh)
                 {
                     color = new Color(0.95f, 0.89f, 0.68f)
