@@ -1,0 +1,118 @@
+name: Unity Windows CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # Always runs: validates project structure on a Windows runner.
+  validate-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project files
+        shell: pwsh
+        run: |
+          $required = @(
+            'Assets/Scripts/Core/GameBootstrap.cs',
+            'Assets/Scripts/Core/GameManager.cs',
+            'Assets/Scripts/Core/EventRouter.cs',
+            'Assets/Editor/SceneBuilder.cs',
+            'Assets/Editor/CiBuild.cs',
+            'Packages/manifest.json',
+            'ProjectSettings/ProjectVersion.txt'
+          )
+          foreach ($f in $required) {
+            if (-not (Test-Path $f)) { throw "Missing $f" }
+          }
+          Get-Content Packages/manifest.json | ConvertFrom-Json | Out-Null
+          $cs = Get-ChildItem -Recurse Assets -Filter *.cs
+          Write-Host "C# files: $($cs.Count)"
+          foreach ($f in $cs) {
+            $s = Get-Content $f.FullName -Raw
+            if (($s.ToCharArray() | Where-Object { $_ -eq '{' }).Count -ne
+                ($s.ToCharArray() | Where-Object { $_ -eq '}' }).Count) {
+              throw "Unbalanced braces: $($f.FullName)"
+            }
+          }
+          Write-Host "Project structure OK. Unity build needs UNITY_LICENSE/UNITY_EMAIL/UNITY_PASSWORD secrets."
+
+  # Real Unity build (GameCI). Skips cleanly until license secrets exist.
+  unity-build:
+    runs-on: ubuntu-latest
+    needs: validate-windows
+    outputs:
+      built: ${{ steps.license.outputs.present }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Unity license secrets
+        id: license
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::UNITY_LICENSE secret missing - skipping Unity build. Add UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD in Settings > Secrets and variables > Actions."
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Cache Library
+        if: steps.license.outputs.present == 'true'
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-StandaloneWindows64-${{ hashFiles('Assets/**', 'Packages/**') }}
+          restore-keys: Library-StandaloneWindows64-
+      - name: Build Windows player
+        if: steps.license.outputs.present == 'true'
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.62f1
+          targetPlatform: StandaloneWindows64
+          buildMethod: StrictTraining.Editor.CiBuild.BuildWindows
+      - name: Upload Windows build
+        if: steps.license.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: StrictTrainingLive-Windows
+          path: build/StandaloneWindows64
+
+  # Run the built player on Windows and capture a real screenshot.
+  run-windows:
+    runs-on: windows-latest
+    needs: unity-build
+    if: needs.unity-build.outputs.built == 'true'
+    steps:
+      - name: Download Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: StrictTrainingLive-Windows
+          path: player
+      - name: Run player and capture screenshot
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Recurse player -Filter StrictTrainingLive.exe | Select-Object -First 1
+          if (-not $exe) { throw "StrictTrainingLive.exe not found" }
+          $shot = Join-Path $PWD 'screenshot.png'
+          $p = Start-Process $exe.FullName -ArgumentList @(
+            '-capture','-capturePath',$shot,'-captureDelay','6',
+            '-screen-width','540','-screen-height','960',
+            '-logFile',(Join-Path $PWD 'player.log')
+          ) -PassThru
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); Write-Warning "Player timed out" }
+          if (Test-Path player.log) { Get-Content player.log -Tail 60 }
+          if (-not (Test-Path $shot)) { throw "Screenshot was not produced" }
+      - name: Upload screenshot and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-screenshot
+          path: |
+            screenshot.png
+            player.log
+          if-no-files-found: ignore
