@@ -49,7 +49,7 @@ namespace StrictTraining
             var tm = go.AddComponent<TextMesh>();
             tm.text = DisplayName;
             tm.fontSize = 48;
-            tm.characterSize = 0.021f;
+            tm.characterSize = 0.034f;
             tm.anchor = TextAnchor.MiddleCenter;
             tm.alignment = TextAlignment.Center;
             tm.color = Color.white;

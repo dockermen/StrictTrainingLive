@@ -46,7 +46,7 @@ namespace StrictTraining
         static readonly Color Cream = new Color(1f, 0.95f, 0.81f);
         static readonly Color Pink = new Color(1f, 0.62f, 0.62f);
         static readonly Color Black = new Color(0.10f, 0.10f, 0.12f);
-        static readonly Color Red = new Color(0.89f, 0.24f, 0.31f);
+        static readonly Color Red = new Color(0.80f, 0.13f, 0.18f);
 
         static Mesh coneMesh;
         static GameObject Cone(Transform parent, string name, Vector3 pos,
@@ -126,7 +126,7 @@ namespace StrictTraining
                     new Vector3(sx * 0.10f, -0.24f, 0.06f), new Vector3(0.19f, 0.28f, 0.19f), armColor,
                     new Vector3(-18f, 0f, sx * 30f));
                 Part(p, "Hand", PrimitiveType.Sphere,
-                    new Vector3(sx * 0.20f, -0.44f, 0.18f), new Vector3(0.17f, 0.15f, 0.10f),
+                    new Vector3(sx * 0.16f, -0.44f, 0.30f), new Vector3(0.18f, 0.16f, 0.10f),
                     new Color(0.36f, 0.24f, 0.16f));
             }
             foreach (var (name, sx) in new[] { ("LegL", -1f), ("LegR", 1f) })
@@ -221,21 +221,21 @@ namespace StrictTraining
                     break;
 
                 default: // 0 Fat dragon (main character)
-                    Part(body, "Torso", PrimitiveType.Sphere, new Vector3(0f, -0.02f, 0f),
-                        new Vector3(0.98f, 1.14f, 0.84f), Yellow);
-                    Part(body, "Belly", PrimitiveType.Sphere, new Vector3(0f, -0.26f, 0.27f),
-                        new Vector3(0.68f, 0.80f, 0.42f), Cream);
+                    Part(body, "Torso", PrimitiveType.Sphere, new Vector3(0f, 0.04f, 0f),
+                        new Vector3(0.92f, 1.08f, 0.80f), Yellow);
+                    Part(body, "Belly", PrimitiveType.Sphere, new Vector3(0f, -0.24f, 0.30f),
+                        new Vector3(0.64f, 0.76f, 0.40f), Cream);
                     var tail0 = Pivot(body, "Tail", new Vector3(0f, -0.44f, -0.34f));
                     Part(tail0, "TailMesh", PrimitiveType.Capsule, new Vector3(0f, -0.06f, -0.30f),
                         new Vector3(0.26f, 0.40f, 0.26f), Yellow, new Vector3(76f, 0f, 0f));
                     var head0 = Pivot(body, "Head", new Vector3(0f, 0.74f, 0f));
                     Part(head0, "HeadMesh", PrimitiveType.Sphere, Vector3.zero,
                         new Vector3(0.78f, 0.72f, 0.68f), Yellow);
-                    Part(head0, "Muzzle", PrimitiveType.Sphere, new Vector3(0f, -0.16f, 0.28f),
-                        new Vector3(0.40f, 0.30f, 0.28f), Cream);
+                    Part(head0, "Muzzle", PrimitiveType.Sphere, new Vector3(0f, -0.18f, 0.27f),
+                        new Vector3(0.32f, 0.22f, 0.22f), Cream);
                     Face(head0, 0.06f, 0.32f, 0.17f);
                     SantaHat(head0, 0.40f, 1.08f);
-                    Limbs(body, Yellow, Yellow, 0.52f, 0.25f);
+                    Limbs(body, Yellow, Yellow, 0.48f, 0.25f);
                     break;
             }
             return root;

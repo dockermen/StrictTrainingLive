@@ -46,7 +46,7 @@ namespace StrictTraining
 
             // Red track (characters run toward camera, queue recedes -Z)
             Box(root.transform, "Track", new Vector3(0f, 0f, -14f),
-                new Vector3(9.6f, 0.08f, 64f), new Color(0.47f, 0.17f, 0.14f));
+                new Vector3(9.6f, 0.08f, 64f), new Color(0.40f, 0.14f, 0.12f));
             // Lane lines
             for (int i = 0; i <= 5; i++)
             {
@@ -65,7 +65,7 @@ namespace StrictTraining
             // School building (right background, like reference)
             var bld = new GameObject("SchoolBuilding");
             bld.transform.SetParent(root.transform, false);
-            bld.transform.position = new Vector3(11f, 0f, -31f);
+            bld.transform.position = new Vector3(7f, 0f, -30f);
             bld.transform.rotation = Quaternion.Euler(0f, -14f, 0f);
             Box(bld.transform, "MainBlock", new Vector3(0f, 3.4f, 0f),
                 new Vector3(19f, 7.6f, 5f), new Color(0.93f, 0.85f, 0.71f));
@@ -95,7 +95,7 @@ namespace StrictTraining
             // Grandstand canopy in front of the building with the sign
             var stand = new GameObject("Grandstand");
             stand.transform.SetParent(root.transform, false);
-            stand.transform.position = new Vector3(6f, 0f, -26f);
+            stand.transform.position = new Vector3(2.5f, 0f, -25f);
             stand.transform.rotation = Quaternion.Euler(0f, -10f, 0f);
             Box(stand.transform, "StandBase", new Vector3(0f, 1.1f, 0f),
                 new Vector3(15f, 2.2f, 3.4f), new Color(0.55f, 0.60f, 0.58f));
@@ -119,7 +119,7 @@ namespace StrictTraining
             // Floodlight tower behind the stand
             var tower = new GameObject("Floodlight");
             tower.transform.SetParent(root.transform, false);
-            tower.transform.position = new Vector3(-3f, 0f, -34f);
+            tower.transform.position = new Vector3(-6f, 0f, -34f);
             Box(tower.transform, "Pole", new Vector3(0f, 5.5f, 0f),
                 new Vector3(0.35f, 11f, 0.35f), new Color(0.45f, 0.47f, 0.50f));
             Box(tower.transform, "HeadFrame", new Vector3(0f, 11.4f, 0f),
@@ -147,18 +147,21 @@ namespace StrictTraining
                 var cloud = new GameObject("Cloud");
                 cloud.transform.SetParent(root.transform, false);
                 cloud.transform.position = new Vector3(
-                    -22f + (float)cloudRng.NextDouble() * 44f,
-                    13f + (float)cloudRng.NextDouble() * 6f,
-                    -38f - (float)cloudRng.NextDouble() * 14f);
+                    -24f + (float)cloudRng.NextDouble() * 48f,
+                    17f + (float)cloudRng.NextDouble() * 7f,
+                    -44f - (float)cloudRng.NextDouble() * 14f);
                 for (int k = 0; k < 3; k++)
                 {
                     var puff = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                     puff.name = "Puff";
                     puff.transform.SetParent(cloud.transform, false);
                     puff.transform.localPosition = new Vector3((k - 1) * 2.2f, k == 1 ? 0.5f : 0f, 0f);
-                    puff.transform.localScale = new Vector3(4.6f, 1.5f, 2.2f);
-                    puff.GetComponent<Renderer>().material =
-                        Mat(new Color(1f, 1f, 1f, 0.92f), 0f);
+                    puff.transform.localScale = new Vector3(5.2f, 1.3f, 2.2f);
+                    var cloudMat = Mat(Color.white, 0f);
+                    cloudMat.EnableKeyword("_EMISSION");
+                    cloudMat.SetColor("_EmissionColor", new Color(0.85f, 0.88f, 0.92f));
+                    puff.GetComponent<Renderer>().material = cloudMat;
+                    puff.GetComponent<Renderer>().receiveShadows = false;
                     Object.Destroy(puff.GetComponent<Collider>());
                     puff.GetComponent<Renderer>().shadowCastingMode =
                         UnityEngine.Rendering.ShadowCastingMode.Off;
