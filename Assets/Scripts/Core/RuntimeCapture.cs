@@ -29,10 +29,12 @@ namespace StrictTraining
 
         IEnumerator Capture(string path, float delay)
         {
-            var panel = FindObjectOfType<SimulatedEventPanel>();
-            if (panel != null) panel.gameObject.SetActive(false);
+            var simCanvas = GameObject.Find("SimCanvas");
+            if (simCanvas != null) simCanvas.SetActive(false);
+            if (CameraDirector.Instance != null)
+                CameraDirector.Instance.SetMode(CamMode.Wide);
             yield return new WaitForSeconds(Mathf.Max(1f, delay - 2f));
-            EventRouter.Instance?.Dispatch(LiveEvent.GiftOf(null, GiftKind.Beer));
+            EventRouter.Instance?.Dispatch(LiveEvent.Like(638));
             yield return new WaitForSeconds(2f);
             yield return new WaitForEndOfFrame();
             string full = Path.IsPathRooted(path)
