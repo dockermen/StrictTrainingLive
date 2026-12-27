@@ -18,6 +18,7 @@ namespace StrictTraining
         public float targetHeight = 1.85f;
 
         static Task<GltfImport> sharedLoad;
+        static readonly System.Threading.SemaphoreSlim instantiateLock = new System.Threading.SemaphoreSlim(1, 1);
         static string sharedFile;
 
         async void Start()
@@ -34,7 +35,10 @@ namespace StrictTraining
 
                 var holder = new GameObject("GlbModel");
                 holder.transform.SetParent(transform, false);
-                bool ok = await gltf.InstantiateMainSceneAsync(holder.transform);
+                bool ok;
+                await instantiateLock.WaitAsync();
+                try { ok = await gltf.InstantiateMainSceneAsync(holder.transform); }
+                finally { instantiateLock.Release(); }
                 Debug.Log($"[GlbCharacter] instantiate ok={ok}");
                 if (!ok || this == null) { Destroy(holder); return; }
 
@@ -67,7 +71,7 @@ namespace StrictTraining
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning($"[GlbCharacter] {fileName} load failed, placeholder kept: {e.Message}");
+                Debug.LogWarning($"[GlbCharacter] {fileName} load failed, placeholder kept: {e}");
             }
         }
 
