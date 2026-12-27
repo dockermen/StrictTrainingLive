@@ -10,7 +10,7 @@ namespace StrictTraining
     {
         public static SeasonController Instance { get; private set; }
         ParticleSystem snow;
-        bool snowing;
+        bool snowing = true; // force first SetSnow(false) to apply autumn settings
 
         void Awake()
         {
