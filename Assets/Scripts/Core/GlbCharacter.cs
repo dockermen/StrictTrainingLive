@@ -74,10 +74,9 @@ namespace StrictTraining
         static async Task<GltfImport> LoadAsync(string file)
         {
             string path = Path.Combine(Application.streamingAssetsPath, "Models", file);
-            string uri = new System.Uri(path).AbsoluteUri;
-            Debug.Log($"[GlbCharacter] loading {uri} exists={File.Exists(path)}");
+            Debug.Log($"[GlbCharacter] loading {path} exists={File.Exists(path)}");
             var gltf = new GltfImport();
-            bool ok = await gltf.Load(uri);
+            bool ok = await gltf.LoadGltfBinary(File.ReadAllBytes(path));
             Debug.Log($"[GlbCharacter] load ok={ok}");
             return ok ? gltf : null;
         }
