@@ -16,7 +16,7 @@ namespace StrictTraining
     {
         public string fileName = "yellow_dragon.glb";
         public float modelScale = 1.1f;
-        public float groundOffset = -0.95f;
+        public float groundOffset = 0.9f;
 
         static Task<GltfImport> sharedLoad;
         static readonly System.Threading.SemaphoreSlim instantiateLock = new System.Threading.SemaphoreSlim(1, 1);
@@ -53,6 +53,7 @@ namespace StrictTraining
                     if (r.gameObject.name.StartsWith("Hat")) continue;
                     r.enabled = false;
                 }
+                holder.transform.localRotation = Quaternion.Euler(0f, 0f, 180f);
                 PlayClip(holder, "Walk");
             }
             catch (System.Exception e)
