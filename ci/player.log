@@ -12,7 +12,7 @@ Direct3D:
     VRAM:     8189 MB
 FMOD failed to initialize any audio devices, running on emulated software output with no sound. Please check your audio drivers and/or hardware for malfunction.
 Begin MonoManager ReloadAssembly
-- Loaded All Assemblies, in  0.118 seconds
+- Loaded All Assemblies, in  0.117 seconds
 - Finished resetting the current domain, in  0.002 seconds
 Dedicated video D3D11 device creation failed (error: 0x887a0004). This device is used specifically for video decoding, we will use software video decoding instead.
 <RI> Initializing input.
@@ -20,248 +20,36 @@ XInput1_3.dll not found. Trying XInput9_1_0.dll instead...
 <RI> Input initialized.
 <RI> Initialized touch support.
 [PhysX] Initialized MultithreadedTaskDispatcher with 4 workers.
-UnloadTime: 1.280900 ms
+UnloadTime: 1.426800 ms
 [StrictTraining] LiveOpenSDK not enabled; simulated events only.
 [GlbCharacter] loading D:/a/StrictTrainingLive/StrictTrainingLive/player/StrictTrainingLive_Data/StreamingAssets\Models\yellow_dragon.glb exists=True
 [GlbCharacter] load ok=True
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
 [Barrage] Unable to connect to the remote server, retry in 3s
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
 [StrictTraining] 点赞 +638，进度 638/3000
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
-[GlbCharacter] yellow_dragon.glb load failed, placeholder kept: System.NullReferenceException: Object reference not set to an instance of an object
-  at GLTFast.Materials.BuiltInMaterialGenerator.GenerateDefaultMaterial (System.Boolean pointsSupport) [0x0002e] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.Materials.MaterialGenerator.GetDefaultMaterial (System.Boolean pointsSupport) [0x00022] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.GetDefaultMaterial () [0x00011] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GameObjectInstantiator.AddPrimitive (System.UInt32 nodeIndex, System.String meshName, GLTFast.MeshResult meshResult, System.UInt32[] joints, System.Nullable`1[T] rootJoint, System.Single[] morphTargetWeights, System.Int32 primitiveNumeration) [0x00179] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__PopulateHierarchy|2 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex) [0x001af] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x0003c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase+<>c__DisplayClass123_0.<InstantiateSceneInternal>g__IterateNodes|0 (System.UInt32 nodeIndex, System.Nullable`1[T] parentIndex, System.Action`2[T1,T2] callback) [0x00159] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneInternal (GLTFast.Schema.RootBase gltf, GLTFast.IInstantiator instantiator, System.Int32 sceneId) [0x0028c] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateSceneAsync (GLTFast.IInstantiator instantiator, System.Int32 sceneIndex, System.Threading.CancellationToken cancellationToken) [0x000b6] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (GLTFast.IInstantiator instantiator, System.Threading.CancellationToken cancellationToken) [0x000a5] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at GLTFast.GltfImportBase.InstantiateMainSceneAsync (UnityEngine.Transform parent, System.Threading.CancellationToken cancellationToken) [0x0007b] in <5b296c50d4e348e194f88e02e382114c>:0 
-  at StrictTraining.GlbCharacter.Start () [0x001d5] in <25609947aa3d4e0389d96c823f8bb7f3>:0 
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
 [StrictTraining] Screenshot saved: D:\a\StrictTrainingLive\StrictTrainingLive\screenshot.png
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
 [Barrage] Unable to connect to the remote server, retry in 3s
+[GlbCharacter] instantiate ok=True
+[GlbCharacter] instantiate ok=True
 Input System module state changed to: ShutdownInProgress.
 Input System polling thread exited.
 Input System module state changed to: Shutdown.
@@ -269,10 +57,10 @@ Memory Statistics:
 [ALLOC_TEMP_TLS] TLS Allocator
   StackAllocators : 
     [ALLOC_TEMP_MAIN]
-      Peak usage frame count: [4.0 KB-8.0 KB]: 10 frames, [8.0 KB-16.0 KB]: 13 frames, [32.0 KB-64.0 KB]: 10 frames, [2.0 MB-4.0 MB]: 1 frames
+      Peak usage frame count: [4.0 KB-8.0 KB]: 14 frames, [8.0 KB-16.0 KB]: 1 frames, [16.0 KB-32.0 KB]: 3 frames, [32.0 KB-64.0 KB]: 13 frames, [2.0 MB-4.0 MB]: 1 frames
       Initial Block Size 4.0 MB
       Current Block Size 4.0 MB
-      Peak Allocated Bytes 2.0 MB
+      Peak Allocated Bytes 2.6 MB
       Overflow Count 0
     [ALLOC_TEMP_Loading.AsyncRead]
       Initial Block Size 64.0 KB
@@ -282,7 +70,7 @@ Memory Statistics:
     [ALLOC_TEMP_Loading.PreloadManager]
       Initial Block Size 256.0 KB
       Current Block Size 256.0 KB
-      Peak Allocated Bytes 160.4 KB
+      Peak Allocated Bytes 154.8 KB
       Overflow Count 4
     [ALLOC_TEMP_Background Job.Worker 8]
       Initial Block Size 32.0 KB
@@ -352,7 +140,7 @@ Memory Statistics:
     [ALLOC_TEMP_UnityGfxDeviceWorker]
       Initial Block Size 256.0 KB
       Current Block Size 256.0 KB
-      Peak Allocated Bytes 14.0 KB
+      Peak Allocated Bytes 14.1 KB
       Overflow Count 0
     [ALLOC_TEMP_AssetGarbageCollectorHelper] x 3
       Initial Block Size 64.0 KB
@@ -405,22 +193,31 @@ Memory Statistics:
       Peak Allocated Bytes 54 B
       Overflow Count 0
 [ALLOC_DEFAULT] Dual Thread Allocator
-  Peak main deferred allocation count 1825
+  Peak main deferred allocation count 7332
     [ALLOC_BUCKET]
       Large Block size 4.0 MB
       Used Block count 1
-      Peak Allocated bytes 3.6 MB
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 15 Subsections = 15360 buckets. Failed count: 0
+        32B: 33 Subsections = 16896 buckets. Failed count: 23361
+        48B: 36 Subsections = 12288 buckets. Failed count: 38403
+        64B: 35 Subsections = 8960 buckets. Failed count: 18896
+        80B: 39 Subsections = 7987 buckets. Failed count: 4845
+        96B: 52 Subsections = 8874 buckets. Failed count: 6639
+        112B: 25 Subsections = 3657 buckets. Failed count: 2352
+        128B: 21 Subsections = 2688 buckets. Failed count: 4784
     [ALLOC_DEFAULT_MAIN]
-      Peak usage frame count: [32.0 MB-64.0 MB]: 34 frames
+      Peak usage frame count: [32.0 MB-64.0 MB]: 32 frames
       Requested Block Size 16.0 MB
-      Peak Block count 2
-      Peak Allocated memory 37.2 MB
+      Peak Block count 3
+      Peak Allocated memory 39.7 MB
       Peak Large allocation bytes 8.0 MB
     [ALLOC_DEFAULT_THREAD]
-      Peak usage frame count: [16.0 MB-32.0 MB]: 34 frames
+      Peak usage frame count: [16.0 MB-32.0 MB]: 32 frames
       Requested Block Size 16.0 MB
       Peak Block count 1
-      Peak Allocated memory 23.3 MB
+      Peak Allocated memory 23.7 MB
       Peak Large allocation bytes 16.0 MB
 [ALLOC_TEMP_JOB_1_FRAME]
   Initial Block Size 2.0 MB
@@ -443,56 +240,83 @@ Memory Statistics:
   Overflow Count (too large) 0
   Overflow Count (full) 0
 [ALLOC_GFX] Dual Thread Allocator
-  Peak main deferred allocation count 1
+  Peak main deferred allocation count 2
     [ALLOC_BUCKET]
       Large Block size 4.0 MB
       Used Block count 1
-      Peak Allocated bytes 3.6 MB
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 15 Subsections = 15360 buckets. Failed count: 0
+        32B: 33 Subsections = 16896 buckets. Failed count: 23361
+        48B: 36 Subsections = 12288 buckets. Failed count: 38403
+        64B: 35 Subsections = 8960 buckets. Failed count: 18896
+        80B: 39 Subsections = 7987 buckets. Failed count: 4845
+        96B: 52 Subsections = 8874 buckets. Failed count: 6639
+        112B: 25 Subsections = 3657 buckets. Failed count: 2352
+        128B: 21 Subsections = 2688 buckets. Failed count: 4784
     [ALLOC_GFX_MAIN]
-      Peak usage frame count: [256.0 KB-0.5 MB]: 5 frames, [0.5 MB-1.0 MB]: 28 frames, [1.0 MB-2.0 MB]: 1 frames
+      Peak usage frame count: [256.0 KB-0.5 MB]: 6 frames, [0.5 MB-1.0 MB]: 25 frames, [1.0 MB-2.0 MB]: 1 frames
       Requested Block Size 16.0 MB
       Peak Block count 1
       Peak Allocated memory 1.4 MB
       Peak Large allocation bytes 0 B
     [ALLOC_GFX_THREAD]
-      Peak usage frame count: [4.0 MB-8.0 MB]: 34 frames
+      Peak usage frame count: [2.0 MB-4.0 MB]: 2 frames, [4.0 MB-8.0 MB]: 30 frames
       Requested Block Size 16.0 MB
       Peak Block count 1
       Peak Allocated memory 4.3 MB
       Peak Large allocation bytes 0 B
 [ALLOC_CACHEOBJECTS] Dual Thread Allocator
-  Peak main deferred allocation count 0
+  Peak main deferred allocation count 2
     [ALLOC_BUCKET]
       Large Block size 4.0 MB
       Used Block count 1
-      Peak Allocated bytes 3.6 MB
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 15 Subsections = 15360 buckets. Failed count: 0
+        32B: 33 Subsections = 16896 buckets. Failed count: 23361
+        48B: 36 Subsections = 12288 buckets. Failed count: 38403
+        64B: 35 Subsections = 8960 buckets. Failed count: 18896
+        80B: 39 Subsections = 7987 buckets. Failed count: 4845
+        96B: 52 Subsections = 8874 buckets. Failed count: 6639
+        112B: 25 Subsections = 3657 buckets. Failed count: 2352
+        128B: 21 Subsections = 2688 buckets. Failed count: 4784
     [ALLOC_CACHEOBJECTS_MAIN]
-      Peak usage frame count: [0.5 MB-1.0 MB]: 34 frames
+      Peak usage frame count: [64.0 MB-128.0 MB]: 32 frames
       Requested Block Size 4.0 MB
-      Peak Block count 1
-      Peak Allocated memory 0.8 MB
-      Peak Large allocation bytes 0 B
+      Peak Block count 20
+      Peak Allocated memory 95.7 MB
+      Peak Large allocation bytes 43.1 MB
     [ALLOC_CACHEOBJECTS_THREAD]
-      Peak usage frame count: [0.5 MB-1.0 MB]: 33 frames, [2.0 MB-4.0 MB]: 1 frames
+      Peak usage frame count: [0.5 MB-1.0 MB]: 31 frames, [1.0 MB-2.0 MB]: 1 frames
       Requested Block Size 4.0 MB
       Peak Block count 1
-      Peak Allocated memory 2.0 MB
+      Peak Allocated memory 1.7 MB
       Peak Large allocation bytes 0 B
 [ALLOC_TYPETREE] Dual Thread Allocator
   Peak main deferred allocation count 0
     [ALLOC_BUCKET]
       Large Block size 4.0 MB
       Used Block count 1
-      Peak Allocated bytes 3.6 MB
+      Peak Allocated bytes 3.9 MB
+      Failed Allocations. Bucket layout:
+        16B: 15 Subsections = 15360 buckets. Failed count: 0
+        32B: 33 Subsections = 16896 buckets. Failed count: 23361
+        48B: 36 Subsections = 12288 buckets. Failed count: 38403
+        64B: 35 Subsections = 8960 buckets. Failed count: 18896
+        80B: 39 Subsections = 7987 buckets. Failed count: 4845
+        96B: 52 Subsections = 8874 buckets. Failed count: 6639
+        112B: 25 Subsections = 3657 buckets. Failed count: 2352
+        128B: 21 Subsections = 2688 buckets. Failed count: 4784
     [ALLOC_TYPETREE_MAIN]
-      Peak usage frame count: [4.0 KB-8.0 KB]: 34 frames
+      Peak usage frame count: [4.0 KB-8.0 KB]: 32 frames
       Requested Block Size 2.0 MB
       Peak Block count 1
       Peak Allocated memory 4.6 KB
       Peak Large allocation bytes 0 B
     [ALLOC_TYPETREE_THREAD]
-      Peak usage frame count: [16.0 KB-32.0 KB]: 34 frames
+      Peak usage frame count: [16.0 KB-32.0 KB]: 32 frames
       Requested Block Size 2.0 MB
       Peak Block count 1
-      Peak Allocated memory 28.4 KB
+      Peak Allocated memory 31.0 KB
       Peak Large allocation bytes 0 B
