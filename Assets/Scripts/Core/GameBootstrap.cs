@@ -25,6 +25,7 @@ namespace StrictTraining
             Ensure<HudController>("HUD");
             Ensure<SimulatedEventPanel>("SimulatedPanel");
             Ensure<RuntimeCapture>("RuntimeCapture");
+            Ensure<BarrageClient>("BarrageClient");
 
             var cam = Camera.main;
             if (cam == null)
