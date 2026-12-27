@@ -42,7 +42,7 @@ namespace StrictTraining
             router?.Dispatch(LiveEvent.Like(1860));
             router?.Dispatch(LiveEvent.Comment("小满", "666"));
             yield return new WaitForSeconds(0.8f);
-            router?.Dispatch(LiveEvent.GiftOf("阿橘", GiftKind.Beer));
+            // Wide shot: no featured gift in capture.
             yield return new WaitForSeconds(1.4f);
             yield return new WaitForEndOfFrame();
             string full = Path.IsPathRooted(path)

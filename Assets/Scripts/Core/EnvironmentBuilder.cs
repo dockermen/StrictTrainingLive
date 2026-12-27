@@ -46,7 +46,7 @@ namespace StrictTraining
 
             // Red track (characters run toward camera, queue recedes -Z)
             Box(root.transform, "Track", new Vector3(0f, 0f, -14f),
-                new Vector3(9.6f, 0.08f, 80f), new Color(0.35f, 0.13f, 0.11f));
+                new Vector3(9.6f, 0.08f, 80f), new Color(0.30f, 0.11f, 0.10f));
             // Lane lines
             for (int i = 0; i <= 5; i++)
             {
@@ -344,7 +344,7 @@ namespace StrictTraining
                 light.color = new Color(1f, 0.96f, 0.88f);
                 light.shadows = LightShadows.Soft;
             }
-            RenderSettings.ambientLight = new Color(0.62f, 0.68f, 0.74f);
+            RenderSettings.ambientLight = new Color(0.52f, 0.58f, 0.64f);
             return root;
         }
     }
