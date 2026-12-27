@@ -13,7 +13,7 @@ namespace StrictTraining
     {
         static Material Mat(Color c, float smoothness = 0.25f)
         {
-            var sh = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            var sh = Shader.Find("Standard");
             var m = new Material(sh) { color = c };
             if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", smoothness);
             return m;
@@ -84,7 +84,7 @@ namespace StrictTraining
             var stm = sign.AddComponent<TextMesh>();
             stm.text = "向阳运动场";
             stm.fontSize = 64;
-            stm.characterSize = 0.11f;
+            stm.characterSize = 0.02f;
             stm.anchor = TextAnchor.MiddleCenter;
             stm.color = Color.white;
 
