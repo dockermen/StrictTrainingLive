@@ -15,7 +15,8 @@ namespace StrictTraining
     public class GlbCharacter : MonoBehaviour
     {
         public string fileName = "yellow_dragon.glb";
-        public float targetHeight = 1.85f;
+        public float modelScale = 1.1f;
+        public float groundOffset = -0.95f;
 
         static Task<GltfImport> sharedLoad;
         static readonly System.Threading.SemaphoreSlim instantiateLock = new System.Threading.SemaphoreSlim(1, 1);
@@ -42,23 +43,8 @@ namespace StrictTraining
                 Debug.Log($"[GlbCharacter] instantiate ok={ok}");
                 if (!ok || this == null) { Destroy(holder); return; }
 
-                // Normalize height and ground the model.
-                var bounds = new Bounds();
-                bool first = true;
-                foreach (var r in holder.GetComponentsInChildren<Renderer>())
-                {
-                    if (first) { bounds = r.bounds; first = false; }
-                    else bounds.Encapsulate(r.bounds);
-                }
-                if (!first && bounds.size.y > 0.01f)
-                {
-                    float s = targetHeight / bounds.size.y;
-                    holder.transform.localScale = Vector3.one * s;
-                    holder.transform.localPosition = new Vector3(
-                        -bounds.center.x * s,
-                        -bounds.min.y * s - 0.95f,
-                        -bounds.center.z * s);
-                }
+                holder.transform.localScale = Vector3.one * modelScale;
+                holder.transform.localPosition = new Vector3(0f, groundOffset, 0f);
 
                 // Hide placeholder renderers, keep the Santa hat.
                 foreach (var r in GetComponentsInChildren<Renderer>())
@@ -67,7 +53,7 @@ namespace StrictTraining
                     if (r.gameObject.name.StartsWith("Hat")) continue;
                     r.enabled = false;
                 }
-                PlayClip(holder, "Run");
+                PlayClip(holder, "Walk");
             }
             catch (System.Exception e)
             {
