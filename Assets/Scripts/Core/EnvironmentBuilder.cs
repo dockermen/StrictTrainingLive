@@ -65,7 +65,7 @@ namespace StrictTraining
             // School building (right background, like reference)
             var bld = new GameObject("SchoolBuilding");
             bld.transform.SetParent(root.transform, false);
-            bld.transform.position = new Vector3(7f, 0f, -30f);
+            bld.transform.position = new Vector3(-8f, 0f, -30f);
             bld.transform.rotation = Quaternion.Euler(0f, -14f, 0f);
             Box(bld.transform, "MainBlock", new Vector3(0f, 3.4f, 0f),
                 new Vector3(19f, 7.6f, 5f), new Color(0.93f, 0.85f, 0.71f));
@@ -95,7 +95,7 @@ namespace StrictTraining
             // Grandstand canopy in front of the building with the sign
             var stand = new GameObject("Grandstand");
             stand.transform.SetParent(root.transform, false);
-            stand.transform.position = new Vector3(2.5f, 0f, -25f);
+            stand.transform.position = new Vector3(-3f, 0f, -25f);
             stand.transform.rotation = Quaternion.Euler(0f, -10f, 0f);
             Box(stand.transform, "StandBase", new Vector3(0f, 1.1f, 0f),
                 new Vector3(15f, 2.2f, 3.4f), new Color(0.55f, 0.60f, 0.58f));

@@ -16,6 +16,8 @@ namespace StrictTraining
         public bool Featured;
 
         Transform visual, body, armL, armR, legL, legR, tail, namePlate;
+        float baseBodyY = 0.95f;
+        Vector3 baseBodyScale = Vector3.one;
         float phase, danceUntil;
         Vector3 baseScale = Vector3.one;
 
@@ -36,6 +38,7 @@ namespace StrictTraining
             visual = PlaceholderFactory.Build(TypeIndex).transform;
             visual.SetParent(transform, false);
             body = visual.Find("Body");
+            if (body != null) { baseBodyY = body.localPosition.y; baseBodyScale = body.localScale; }
             armL = visual.Find("Body/ArmL"); armR = visual.Find("Body/ArmR");
             legL = visual.Find("Body/LegL"); legR = visual.Find("Body/LegR");
             tail = visual.Find("Body/Tail");
@@ -84,10 +87,10 @@ namespace StrictTraining
             {
                 float bob = dancing ? Mathf.Abs(Mathf.Sin(t)) * 0.16f
                                     : Mathf.Abs(swing) * 0.07f;
-                body.localPosition = new Vector3(0f, bob, 0f);
+                body.localPosition = new Vector3(0f, baseBodyY + bob, 0f);
                 // squash & stretch for fleshy feel
                 float sq = dancing ? Mathf.Sin(t * 2f) * 0.06f : swing * 0.03f;
-                body.localScale = new Vector3(1f + sq, 1f - sq, 1f + sq);
+                body.localScale = new Vector3(baseBodyScale.x * (1f + sq), baseBodyScale.y * (1f - sq), baseBodyScale.z * (1f + sq));
                 body.localRotation = Quaternion.Euler(0f, 0f,
                     dancing ? Mathf.Sin(t) * 10f : swing * 3f);
             }
@@ -105,7 +108,7 @@ namespace StrictTraining
             {
                 namePlate.rotation = Camera.main.transform.rotation;
                 // Only near rows show names, like the reference stream
-                namePlate.gameObject.SetActive(Featured || SlotPosition.z > -9f);
+                namePlate.gameObject.SetActive(Featured || SlotPosition.z > -4.5f);
             }
         }
     }
