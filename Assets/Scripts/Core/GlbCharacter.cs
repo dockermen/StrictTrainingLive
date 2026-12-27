@@ -67,7 +67,7 @@ namespace StrictTraining
                     if (r.gameObject.name.StartsWith("Hat")) continue;
                     r.enabled = false;
                 }
-                PlayFirstClip(holder);
+                holder.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
             }
             catch (System.Exception e)
             {
