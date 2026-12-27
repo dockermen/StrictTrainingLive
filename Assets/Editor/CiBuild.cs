@@ -32,9 +32,9 @@ namespace StrictTraining.Editor
         {
             string[] names =
             {
-                "glTFast/PbrMetallicRoughness",
-                "glTFast/PbrSpecularGlossiness",
-                "glTFast/Unlit",
+                "glTF/PbrMetallicRoughness",
+                "glTF/PbrSpecularGlossiness",
+                "glTF/Unlit",
             };
             var settings = AssetDatabase.LoadAssetAtPath<GraphicsSettings>(
                 "ProjectSettings/GraphicsSettings.asset");
