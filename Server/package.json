@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "ws": "^8.14.0"
+  },
+  "description": "Unofficial Douyin barrage relay: DouyinBarrageGrab -> normalize -> Unity client",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "src/index.js",
+  "name": "strict-training-barrage-server",
+  "private": true,
+  "scripts": {
+    "simulate": "SIMULATE=1 node src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test test/normalize.test.js"
+  },
+  "version": "0.1.0"
+}
