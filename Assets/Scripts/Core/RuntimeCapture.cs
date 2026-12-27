@@ -34,8 +34,16 @@ namespace StrictTraining
             if (CameraDirector.Instance != null)
                 CameraDirector.Instance.SetMode(CamMode.Wide);
             yield return new WaitForSeconds(Mathf.Max(1f, delay - 2f));
-            EventRouter.Instance?.Dispatch(LiveEvent.Like(638));
-            yield return new WaitForSeconds(2f);
+            // Simulated danmaku sequence for the capture.
+            var router = EventRouter.Instance;
+            router?.Dispatch(LiveEvent.Join("小满"));
+            router?.Dispatch(LiveEvent.Join("阿橘"));
+            router?.Dispatch(LiveEvent.Join("北辰"));
+            router?.Dispatch(LiveEvent.Like(1860));
+            router?.Dispatch(LiveEvent.Comment("小满", "666"));
+            yield return new WaitForSeconds(0.8f);
+            router?.Dispatch(LiveEvent.GiftOf("阿橘", GiftKind.Beer));
+            yield return new WaitForSeconds(1.4f);
             yield return new WaitForEndOfFrame();
             string full = Path.IsPathRooted(path)
                 ? path
