@@ -15,8 +15,8 @@ namespace StrictTraining
     public class GlbCharacter : MonoBehaviour
     {
         public string fileName = "yellow_dragon.glb";
-        public float modelScale = 1.1f;
-        public float groundOffset = 0.9f;
+        public float modelScale = 0.85f;
+        public float groundOffset = -0.95f;
 
         static Task<GltfImport> sharedLoad;
         static readonly System.Threading.SemaphoreSlim instantiateLock = new System.Threading.SemaphoreSlim(1, 1);
@@ -53,8 +53,7 @@ namespace StrictTraining
                     if (r.gameObject.name.StartsWith("Hat")) continue;
                     r.enabled = false;
                 }
-                holder.transform.localRotation = Quaternion.Euler(0f, 0f, 180f);
-                PlayClip(holder, "Walk");
+                // Bind pose only; clips from this pack flip the root.
             }
             catch (System.Exception e)
             {
