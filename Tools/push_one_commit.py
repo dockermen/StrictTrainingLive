@@ -4,7 +4,9 @@ root=pathlib.Path.home()/"workspace/your_files/StrictTrainingLive"
 files=sys.argv[2:]
 def api(method,path,data=None):
     cmd=["python3",GH,method,path]
-    if data is not None: cmd+=["--data",json.dumps(data)]
+    if data is not None:
+        tf="/tmp/gh_payload.json"; pathlib.Path(tf).write_text(json.dumps(data))
+        cmd+=["--data-file",tf]
     r=subprocess.run(cmd,capture_output=True,text=True)
     if r.returncode: print(r.stderr); sys.exit(1)
     return json.loads(r.stdout)
