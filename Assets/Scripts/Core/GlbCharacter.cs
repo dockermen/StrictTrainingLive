@@ -67,7 +67,7 @@ namespace StrictTraining
                     if (r.gameObject.name.StartsWith("Hat")) continue;
                     r.enabled = false;
                 }
-                holder.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+                PlayClip(holder, "Run");
             }
             catch (System.Exception e)
             {
@@ -85,13 +85,18 @@ namespace StrictTraining
             return ok ? gltf : null;
         }
 
-        static void PlayFirstClip(GameObject holder)
+        static void PlayClip(GameObject holder, string keyword)
         {
             var anim = holder.GetComponentInChildren<Animation>();
-            if (anim != null && anim.clip != null)
+            if (anim == null) return;
+            foreach (AnimationState state in anim)
             {
-                anim.wrapMode = WrapMode.Loop;
-                anim.Play();
+                if (state.name.IndexOf(keyword, System.StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    state.wrapMode = WrapMode.Loop;
+                    anim.Play(state.name);
+                    return;
+                }
             }
         }
     }
