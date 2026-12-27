@@ -236,6 +236,8 @@ namespace StrictTraining
                     Face(head0, 0.06f, 0.32f, 0.17f);
                     SantaHat(head0, 0.40f, 1.08f);
                     Limbs(body, Yellow, Yellow, 0.48f, 0.25f);
+                    // Real GLB model swaps in when loaded; placeholder is fallback.
+                    body.gameObject.AddComponent<GlbCharacter>();
                     break;
             }
             return root;
