@@ -35,6 +35,7 @@ namespace StrictTraining
                 var holder = new GameObject("GlbModel");
                 holder.transform.SetParent(transform, false);
                 bool ok = await gltf.InstantiateMainSceneAsync(holder.transform);
+                Debug.Log($"[GlbCharacter] instantiate ok={ok}");
                 if (!ok || this == null) { Destroy(holder); return; }
 
                 // Normalize height and ground the model.
@@ -73,8 +74,11 @@ namespace StrictTraining
         static async Task<GltfImport> LoadAsync(string file)
         {
             string path = Path.Combine(Application.streamingAssetsPath, "Models", file);
+            string uri = new System.Uri(path).AbsoluteUri;
+            Debug.Log($"[GlbCharacter] loading {uri} exists={File.Exists(path)}");
             var gltf = new GltfImport();
-            bool ok = await gltf.Load(path);
+            bool ok = await gltf.Load(uri);
+            Debug.Log($"[GlbCharacter] load ok={ok}");
             return ok ? gltf : null;
         }
 
