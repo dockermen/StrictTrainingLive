@@ -13,7 +13,7 @@ namespace StrictTraining
     {
         static Material Mat(Color c)
         {
-            var sh = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            var sh = Shader.Find("Standard");
             var m = new Material(sh);
             m.color = c;
             if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.45f);
