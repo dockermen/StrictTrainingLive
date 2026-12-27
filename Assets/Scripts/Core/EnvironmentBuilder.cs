@@ -46,7 +46,7 @@ namespace StrictTraining
 
             // Red track (characters run toward camera, queue recedes -Z)
             Box(root.transform, "Track", new Vector3(0f, 0f, -14f),
-                new Vector3(9.6f, 0.08f, 80f), new Color(0.30f, 0.11f, 0.10f));
+                new Vector3(9.6f, 0.08f, 80f), new Color(0.27f, 0.10f, 0.09f));
             // Lane lines
             for (int i = 0; i <= 5; i++)
             {
@@ -152,8 +152,8 @@ namespace StrictTraining
             for (int i = 0; i < 46; i++)
             {
                 float x = -34f + i * 1.55f + (float)forestRng.NextDouble() * 1.2f;
-                float z = -27f - (float)forestRng.NextDouble() * 13f;
-                float h = 4.5f + (float)forestRng.NextDouble() * 4.5f;
+                float z = -20f - (float)forestRng.NextDouble() * 12f;
+                float h = 6f + (float)forestRng.NextDouble() * 5f;
                 bool pine = forestRng.NextDouble() < 0.42;
                 var trunk2 = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
                 trunk2.name = "ForestTrunk";
@@ -203,7 +203,7 @@ namespace StrictTraining
                 bush.name = "Bush";
                 bush.tag = "TreeCrown";
                 bush.transform.SetParent(root.transform, false);
-                bush.transform.position = new Vector3(x, 0.55f, -23.5f - (float)forestRng.NextDouble() * 2f);
+                bush.transform.position = new Vector3(x, 0.55f, -18.5f - (float)forestRng.NextDouble() * 2f);
                 bush.transform.localScale = new Vector3(2.2f, 1.1f, 1.4f);
                 bush.GetComponent<Renderer>().material =
                     Mat(autumn[forestRng.Next(autumn.Length)], 0.05f);
@@ -212,7 +212,7 @@ namespace StrictTraining
             // Soccer goal on the field (reference right background)
             var goal = new GameObject("SoccerGoal");
             goal.transform.SetParent(root.transform, false);
-            goal.transform.position = new Vector3(7.5f, 0f, -24f);
+            goal.transform.position = new Vector3(7.5f, 0f, -19f);
             Box(goal.transform, "PostL", new Vector3(-1.8f, 1.1f, 0f),
                 new Vector3(0.09f, 2.2f, 0.09f), Color.white);
             Box(goal.transform, "PostR", new Vector3(1.8f, 1.1f, 0f),
@@ -246,13 +246,13 @@ namespace StrictTraining
 
             // Soft clouds
             var cloudRng = new System.Random(7);
-            for (int i = 0; i < 9; i++)
+            for (int i = 0; i < 6; i++)
             {
                 var cloud = new GameObject("Cloud");
                 cloud.transform.SetParent(root.transform, false);
                 cloud.transform.position = new Vector3(
                     -24f + (float)cloudRng.NextDouble() * 48f,
-                    17f + (float)cloudRng.NextDouble() * 7f,
+                    21f + (float)cloudRng.NextDouble() * 7f,
                     -44f - (float)cloudRng.NextDouble() * 14f);
                 for (int k = 0; k < 3; k++)
                 {
@@ -260,7 +260,7 @@ namespace StrictTraining
                     puff.name = "Puff";
                     puff.transform.SetParent(cloud.transform, false);
                     puff.transform.localPosition = new Vector3((k - 1) * 2.2f, k == 1 ? 0.5f : 0f, 0f);
-                    puff.transform.localScale = new Vector3(5.2f, 1.3f, 2.2f);
+                    puff.transform.localScale = new Vector3(6.5f, 0.8f, 2.2f);
                     var cloudMat = Mat(Color.white, 0f);
                     cloudMat.EnableKeyword("_EMISSION");
                     cloudMat.SetColor("_EmissionColor", new Color(0.85f, 0.88f, 0.92f));

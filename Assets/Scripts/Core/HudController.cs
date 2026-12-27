@@ -41,7 +41,7 @@ namespace StrictTraining
             var card = Panel(canvasGo.transform, new Vector2(-14f, -86f),
                 new Vector2(332f, 118f), new Color(0f, 0f, 0f, 0f),
                 new Vector2(1f, 1f), new Vector2(1f, 1f));
-            titleText = Label(card, "//严苛训练 | 关注/分享 加入跑步", 22, Color.white,
+            titleText = Label(card, "<color=#C6F542>//</color>严苛训练 | <color=#C6F542>关注/分享</color> 加入跑步", 22, Color.white,
                 new Vector2(14f, -10f), new Vector2(312f, 30f));
             progressText = Label(card, "", 23, Color.white,
                 new Vector2(14f, -44f), new Vector2(312f, 30f));
@@ -109,7 +109,7 @@ namespace StrictTraining
             else
             {
                 progressText.text =
-                    $"👍 点赞 {Mathf.Min(gm.Likes, gm.likeTarget):N0} / {gm.likeTarget:N0}";
+                    $"👍 点赞 <color=#C6F542>{Mathf.Min(gm.Likes, gm.likeTarget):N0}</color> / {gm.likeTarget:N0}";
                 progressFill.rectTransform.sizeDelta =
                     new Vector2(300f * Mathf.Clamp01((float)gm.Likes / gm.likeTarget), 13f);
                 progressFill.color = new Color(1f, 0.84f, 0.42f);

@@ -8,10 +8,10 @@ namespace StrictTraining
     {
         public static FormationManager Instance { get; private set; }
 
-        public int initialRunners = 45;
+        public int initialRunners = 36;
         public int maxRunners = 160;
         public float laneSpacing = 1.55f;
-        public float rowSpacing = 1.75f;
+        public float rowSpacing = 2.15f;
 
         readonly List<RunnerController> runners = new List<RunnerController>();
         public int Count => runners.Count;

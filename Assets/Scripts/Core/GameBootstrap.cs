@@ -39,7 +39,7 @@ namespace StrictTraining
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 120f;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.45f, 0.74f, 0.92f);
+            cam.backgroundColor = new Color(0.63f, 0.76f, 0.87f);
             cam.transform.position = new Vector3(5.4f, 4.6f, 10.5f);
             if (cam.GetComponent<CameraDirector>() == null)
                 cam.gameObject.AddComponent<CameraDirector>();
