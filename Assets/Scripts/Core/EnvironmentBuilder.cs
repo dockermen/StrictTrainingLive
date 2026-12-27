@@ -26,7 +26,7 @@ namespace StrictTraining
             go.name = name;
             if (!string.IsNullOrEmpty(tag)) go.tag = tag;
             go.transform.SetParent(parent, false);
-            go.transform.position = pos;
+            go.transform.localPosition = pos;
             go.transform.localScale = scale;
             go.GetComponent<Renderer>().material = Mat(color);
             Object.Destroy(go.GetComponent<Collider>());
