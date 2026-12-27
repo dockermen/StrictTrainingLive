@@ -14,7 +14,8 @@ namespace StrictTraining
     /// </summary>
     public class GlbCharacter : MonoBehaviour
     {
-        public string fileName = "yellow_dragon.glb";
+        // Set to a GLB file name in StreamingAssets/Models to enable swap.
+        public string fileName = "";
         public float modelScale = 0.85f;
         public float groundOffset = -0.95f;
 
@@ -24,6 +25,7 @@ namespace StrictTraining
 
         async void Start()
         {
+            if (string.IsNullOrEmpty(fileName)) return;
             try
             {
                 if (sharedLoad == null || sharedFile != fileName)
